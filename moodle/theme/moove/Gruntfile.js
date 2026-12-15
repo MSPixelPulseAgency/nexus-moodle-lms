@@ -33,11 +33,24 @@ module.exports = function(grunt) {
         return destPath;
     };
 
+    /**
+     * Returns the theme .stylelintrc config with extra rules applied on top.
+     *
+     * @param {Object} rules The rules to add or override.
+     * @return {Object} The stylelint config.
+     */
+    var stylelintConfigWith = function(rules) {
+        var config = grunt.file.readJSON(".stylelintrc");
+        config.rules = Object.assign({}, config.rules, rules);
+        return config;
+    };
+
     grunt.initConfig({
         eslint: {
             options: {quiet: !grunt.option("show-lint-warnings")},
-            amd: {src: amdSrc},
-            yui: {src: ["**/yui/src/**/*.js", "!*/**/yui/src/*/meta/*.js"]}
+            // The theme has no YUI modules, so there is no "yui" target: grunt-eslint 27
+            // aborts on targets that match no files.
+            amd: {src: amdSrc}
         },
         uglify: {
             amd: {
@@ -68,17 +81,16 @@ module.exports = function(grunt) {
         },
         stylelint: {
             scss: {
-                options: {syntax: "scss"},
+                options: {customSyntax: "postcss-scss"},
                 src: ["*/**/*.scss"]
             },
             css: {
                 src: ["*/**/*.css"],
                 options: {
-                    configOverrides: {
-                        rules: {
-                            "at-rule-no-unknown": true,
-                        }
-                    }
+                    // Stylelint 14+ removed "configOverrides": extend .stylelintrc explicitly instead.
+                    config: stylelintConfigWith({
+                        "at-rule-no-unknown": true,
+                    })
                 }
             }
         },
