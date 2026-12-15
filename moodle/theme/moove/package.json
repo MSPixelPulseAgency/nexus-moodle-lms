@@ -7,22 +7,22 @@
     "name": "Willian Mano",
     "url": "https://www.conecti.me"
   },
-  "type": "module",
   "devDependencies": {
-    "babel-eslint": "^10.0.3",
+    "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
-    "eslint-plugin-babel": "^5.3.0",
-    "eslint-plugin-promise": "^3.8.0",
+    "eslint-plugin-promise": "^7.3.0",
+    "globals": "^17.0.0",
     "grunt": "^1.6.3",
     "grunt-contrib-jshint": "^3.2.0",
     "grunt-contrib-uglify": "^0.11.1",
     "grunt-contrib-watch": "^1.1.0",
-    "grunt-eslint": "^20.2.0",
+    "grunt-eslint": "^27.0.0",
     "grunt-exec": "~0.4.5",
-    "grunt-stylelint": "0.6.0",
-    "stylelint": "7.4.1",
+    "grunt-stylelint": "^0.21.0",
+    "postcss-scss": "^4.0.9",
+    "stylelint": "^17.0.0",
     "stylelint-checkstyle-formatter": "^0.1.2",
-    "stylelint-csstree-validator": "^1.2.1"
+    "stylelint-csstree-validator": "^4.0.0"
   },
   "license": "GPL-3.0+",
   "overrides": {
